@@ -21,7 +21,7 @@ const { lines, note, rows, id } = Astro.props;
           <span class="n">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="poster">{r.label}</h3>
           <p>{r.text}</p>
-          {r.web ? <span class="th th-web" aria-hidden="true"><svg><use href="#i-web"/></svg></span> : <span class="th" style={`--img:url(${r.img})`} aria-hidden="true"></span>}
+          {r.web && r.img ? <span class="th th-site" style={`--img:url(${r.img})`} aria-hidden="true"></span> : r.web ? <span class="th th-web" aria-hidden="true"><svg><use href="#i-web"/></svg></span> : <span class="th" style={`--img:url(${r.img})`} aria-hidden="true"></span>}
           <span class="go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
         </a></li>
       ))}
@@ -43,6 +43,7 @@ const { lines, note, rows, id } = Astro.props;
   .idx a.web { background: var(--accent); color: var(--accent-ink); padding-left: 18px; padding-right: 18px; border-radius: 6px; margin-top: 10px; border: 0; }
   .idx a.web .n, .idx a.web p { color: rgb(11 11 13 / 0.78); }
   .idx .th-web { display: grid; place-items: center; background: var(--deep); color: var(--accent); }
+  .idx .th-site { background: var(--img) top center / cover; border: 3px solid var(--deep); box-shadow: 4px 4px 0 var(--deep); }
   .idx .th-web svg { width: 48px; height: 48px; }
   @media (max-width: 1000px) { .idx a { grid-template-columns: 60px 1fr 120px 52px; } .idx p { display: none; } }
   @media (max-width: 600px) {

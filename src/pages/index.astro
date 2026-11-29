@@ -12,7 +12,7 @@ import PosterCta from '../sections/poster/PosterCta.astro';
 import { SITE } from '../data/site';
 import { CATEGORIES, WEBSITES } from '../data/categories';
 const call = { label: `Call ${SITE.phone}`, href: `tel:${SITE.phoneE164}` };
-const rows = [...CATEGORIES.map((c) => ({ href: `/${c.slug}`, label: c.label, text: c.blurb, img: c.img })), { href: '/websites', label: WEBSITES.label, text: WEBSITES.blurb, web: true }];
+const rows = [...CATEGORIES.map((c) => ({ href: `/${c.slug}`, label: c.label, text: c.blurb, img: c.img })), { href: '/websites', label: WEBSITES.label, text: WEBSITES.blurb, web: true, img: '/images/work/site-martinez.webp' }];
 ---
 <Base title="Screen Printing in San Antonio, TX | SA Premium Plus Printing" description={`Custom T-shirts, screen printing, DTF transfers, stickers and signs at 4135 Stahl Rd, San Antonio. Call ${SITE.phone} or book a call.`} path="/" overlayHeader>
   <link slot="head" rel="preload" as="image" href="/images/work/press.webp" fetchpriority="high">
